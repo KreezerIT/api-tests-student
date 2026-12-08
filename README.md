@@ -4,6 +4,16 @@
 
 # API-тесты для проекта https://testboard.avito.com/
 
+## Практика: недавно просмотренные
+
+Покрытие, предположения к требованиям, результаты и ревью: [docs/recently-viewed.md](docs/recently-viewed.md).
+Перед запуском история аккаунта TEST_LOGIN должна быть пустой. Используйте отдельные учебные аккаунты и не запускайте с ними UI-проверки одновременно.
+
+```bash
+go test -p 1 -count=1 -v ./tests/scenarios/recentlyViewed
+go test -p 1 -count=3 ./tests/scenarios/recentlyViewed
+```
+
 ## Полезные ссылки
 
 1. [Swagger-спецификация](https://testboard.avito.com/swagger/index.html)
@@ -32,6 +42,7 @@ TEST_LOGIN=your_login
 TEST_PASSWORD=your_password
 FAVORITES_OWNER_LOGIN=second_user_login
 FAVORITES_OWNER_PASSWORD=second_user_password
+DEBUG=false
 ```
 
 Для сценариев избранного нужны два разных аккаунта TestBoard: второй создаёт объявления, которые первый добавляет в избранное. Тесты создают объявления с уникальными названиями и удаляют их после проверки. Не добавляйте `.env.override` в Git.
@@ -59,6 +70,8 @@ HTTP runner выдерживает минимум 300 мс между запро
 ## Логирование
 
 Для включения логирования request/response в консоль выставьте `DEBUG=true` в `.env.override`. Логи содержат логины, пароли и токены: не публикуйте их. После отладки верните `DEBUG=false`.
+
+Набор recentlyViewed требует DEBUG=false и останавливается до авторизации, если включено подробное логирование.
 
 ## Запуск линтера
 
